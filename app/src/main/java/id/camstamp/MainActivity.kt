@@ -5,6 +5,11 @@ import android.annotation.SuppressLint
 import android.location.Location
 import android.os.Build
 import android.os.Bundle
+import androidx.camera.core.CameraSelector
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.delay
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -73,6 +78,10 @@ class MainActivity : ComponentActivity() {
         }
         val camera = remember { LifecycleCameraController(context) }
         var heading by remember { mutableStateOf<Float?>(null) }
+        val scope = rememberCoroutineScope()
+        var busy by remember { mutableStateOf(false) }
+        var grid by remember { mutableStateOf(false) }
+        var timer by remember { mutableIntStateOf(0) }
         DisposableEffect(Unit) {
             val tracker = LocationTracker(context)
             val compass = Compass(context) { heading = it }
@@ -82,10 +91,32 @@ class MainActivity : ComponentActivity() {
             onDispose { tracker.stop(); compass.stop(); camera.unbind() }
         }
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-            AndroidView(factory = { PreviewView(it).apply { controller = camera } },
-                modifier = Modifier.weight(1f).fillMaxWidth())
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                AndroidView(factory = { PreviewView(it).apply { controller = camera } },
+                    modifier = Modifier.fillMaxSize())
+                if (grid) Canvas(Modifier.fillMaxSize()) {
+                    for (i in 1..2) {
+                        val x = size.width * i / 3
+                        val y = size.height * i / 3
+                        drawLine(Color.White, Offset(x, 0f), Offset(x, size.height))
+                        drawLine(Color.White, Offset(0f, y), Offset(size.width, y))
+                    }
+                }
+            }
+            Row {
+                TextButton({ grid = !grid }) { Text(if (grid) "Grid: on" else "Grid: off") }
+                TextButton({ timer = when (timer) { 0 -> 3; 3 -> 10; else -> 0 } }) { Text("Timer: ${timer}s") }
+                TextButton(enabled = !busy, onClick = {
+                    val next = if (camera.cameraSelector == CameraSelector.DEFAULT_BACK_CAMERA)
+                        CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
+                    if (camera.initializationFuture.isDone && camera.hasCamera(next)) camera.cameraSelector = next
+                }) { Text("Ganti kamera") }
+            }
             Text(status, Modifier.padding(8.dp))
-            Button(modifier = Modifier.fillMaxWidth().padding(8.dp), onClick = {
+            Button(modifier = Modifier.fillMaxWidth().padding(8.dp), enabled = !busy, onClick = { scope.launch {
+                busy = true
+                for (i in timer downTo 1) { status = "$i..."; delay(1000) }
+                busy = false
                 val now = System.currentTimeMillis()
                 val loc = fix
                 val dir = heading
@@ -101,7 +132,7 @@ class MainActivity : ComponentActivity() {
                         }
                         override fun onError(e: ImageCaptureException) { status = "Gagal: ${e.message}" }
                     })
-            }) { Text("Ambil foto") }
+            } }) { Text("Ambil foto") }
         }
     }
 

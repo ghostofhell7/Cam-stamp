@@ -72,9 +72,22 @@ fun App(camera: @Composable () -> Unit) {
                     var q by remember { mutableStateOf("") }
                     var sort by remember { mutableStateOf("DATE_DESC") }
                     val sorts = listOf("DATE_DESC", "DATE_ASC", "NAME", "TAG")
-                    val list by remember(q, sort) { vm.dao.search(q = q, sort = sort) }.collectAsState(emptyList())
+                    var tag by remember { mutableStateOf("Semua tag") }
+                    var days by remember { mutableStateOf("Semua waktu") }
+                    val all by remember { vm.dao.search() }.collectAsState(emptyList())
+                    val list by remember(q, sort, tag, days) {
+                        val from = Calendar.getInstance().apply {
+                            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+                            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+                            add(Calendar.DATE, when (days) { "7 hari" -> -6; "30 hari" -> -29; else -> 0 })
+                        }.timeInMillis
+                        vm.dao.search(q = q, tag = tag.takeIf { it != "Semua tag" },
+                            from = if (days == "Semua waktu") 0L else from, sort = sort)
+                    }.collectAsState(emptyList())
                     val context = LocalContext.current
                     Input("Cari nama / alamat", q) { q = it }
+                    Choice(listOf("Semua waktu", "Hari ini", "7 hari", "30 hari"), days) { days = it }
+                    Choice(listOf("Semua tag") + all.map { it.tag }.filter { it.isNotEmpty() }.distinct(), tag) { tag = it }
                     Row {
                         TextButton({ sort = sorts[(sorts.indexOf(sort) + 1) % sorts.size] }) { Text("Sort by: $sort") }
                         TextButton({
@@ -129,7 +142,7 @@ private fun Input(label: String, value: String, onChange: (String) -> Unit) =
     OutlinedTextField(value, onChange, Modifier.fillMaxWidth(), label = { Text(label) })
 
 @Composable
-private fun <T> Choice(options: List<T>, selected: T, onPick: (T) -> Unit) =
+private fun <T> Choice(options: List<T>, selected: T?, onPick: (T) -> Unit) =
     Row(Modifier.horizontalScroll(rememberScrollState())) {
         options.forEach { FilterChip(it == selected, { onPick(it) }, { Text(it.toString()) }, Modifier.padding(end = 8.dp)) }
     }
@@ -140,7 +153,12 @@ private fun Custom() {
     var c by remember { mutableStateOf(Store.config(context)) }
     fun set(v: StampConfig) { c = v; Store.save(context, v) }
     Column(Modifier.verticalScroll(rememberScrollState())) {
+        Presets(c) { set(it) }
         LogoPicker(c) { set(it) }
+        val colors = listOf("Putih" to 0xFFFFFFFF, "Hitam" to 0xFF000000, "Kuning" to 0xFFFFEB3B, "Merah" to 0xFFD32F2F, "Biru" to 0xFF1565C0)
+        Text("Warna teks"); Choice(colors.map { it.first }, colors.firstOrNull { it.second == c.textColor }?.first) { n -> set(c.copy(textColor = colors.first { it.first == n }.second)) }
+        Text("Warna background"); Choice(colors.map { it.first }, colors.firstOrNull { it.second == c.bgColor }?.first) { n -> set(c.copy(bgColor = colors.first { it.first == n }.second)) }
+        Text("Margin (style Card/Overlay)"); Slider(c.margin, { set(c.copy(margin = it)) }, valueRange = 0f..0.08f)
         Text("Style"); Choice(StampStyle.entries, c.style) { set(c.copy(style = it)) }
         Text("Koordinat"); Choice(CoordFormat.entries, c.coordFormat) { set(c.copy(coordFormat = it)) }
         Text("File"); Choice(ImageExt.entries, c.extension) { set(c.copy(extension = it)) }
