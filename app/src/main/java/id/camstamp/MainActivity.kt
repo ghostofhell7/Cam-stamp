@@ -27,6 +27,7 @@ import id.camstamp.camera.Photos
 import id.camstamp.data.*
 import id.camstamp.location.*
 import id.camstamp.render.StampRenderer
+import id.camstamp.ui.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,7 +41,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme(if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
-                Surface(Modifier.fillMaxSize()) { TestCamera() }
+                Surface(Modifier.fillMaxSize()) { App { TestCamera() } }
             }
         }
     }
@@ -105,7 +106,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private suspend fun save(file: File, now: Long, loc: Location?, heading: Float?) {
-        val config = StampConfig().let { it.copy(visible = it.visible + Field.COORDINATES + Field.ACCURACY) }
+        val config = Store.config(this)
         val record = StampRecord(
             originalPath = file.path, name = "Foto $now", takenAt = now,
             zoneId = TimeZone.getDefault().id,
@@ -120,7 +121,7 @@ class MainActivity : ComponentActivity() {
         withContext(Dispatchers.IO) {
             val image = StampRenderer.render(Photos.decode(file, config.maxLongSide), record, config, heading = heading)
             val bytes = Photos.encode(image, config.extension)
-            val uri = Photos.publish(this@MainActivity, bytes, "CamStamp_$now", config.extension)
+            val uri = Photos.publish(this@MainActivity, bytes, Store.prefix(this) + "_" + now, config.extension)
             AppDb.get(this@MainActivity).stamps().save(record.copy(renderedUri = uri, hash = record.computeHash(bytes)))
         }
     }
