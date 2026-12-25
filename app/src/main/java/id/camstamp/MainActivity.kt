@@ -121,7 +121,7 @@ class MainActivity : ComponentActivity() {
         withContext(Dispatchers.IO) {
             val image = StampRenderer.render(Photos.decode(file, config.maxLongSide), record, config, heading = heading)
             val bytes = Photos.encode(image, config.extension)
-            val uri = Photos.publish(this@MainActivity, bytes, Store.prefix(this) + "_" + now, config.extension)
+            val uri = Photos.publish(this@MainActivity, bytes, Store.prefix(this@MainActivity) + "_" + now, config.extension)
             AppDb.get(this@MainActivity).stamps().save(record.copy(renderedUri = uri, hash = record.computeHash(bytes)))
         }
     }
