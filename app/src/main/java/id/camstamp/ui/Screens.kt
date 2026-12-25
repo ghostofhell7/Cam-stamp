@@ -94,7 +94,12 @@ fun App(camera: @Composable () -> Unit) {
                             scope.launch {
                                 runCatching { context.startActivity(vm.export(list)) }.onFailure { message = "Gagal: ${it.message}" }
                             }
-                        }, enabled = list.isNotEmpty()) { Text("Export ZIP + CSV") }
+                        }, enabled = list.isNotEmpty()) { Text("ZIP+CSV") }
+                        TextButton({
+                            scope.launch {
+                                runCatching { context.startActivity(exportPdf(context, list)) }.onFailure { message = "Gagal: ${it.message}" }
+                            }
+                        }, enabled = list.isNotEmpty()) { Text("PDF") }
                     }
                     Grid(list, edit)
                 }
@@ -131,6 +136,11 @@ fun App(camera: @Composable () -> Unit) {
                         Store.setPrefix(context, prefix)
                     }
                     Text("Folder: DCIM/CamStamp (Android 10+)")
+                    var keep by remember { mutableStateOf(Store.keepOriginal(context)) }
+                    Row {
+                        Text("Simpan foto asli dari kamera ke galeri", Modifier.weight(1f))
+                        Switch(keep, { keep = it; Store.setKeepOriginal(context, it) })
+                    }
                 }
             }
         }

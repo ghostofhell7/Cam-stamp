@@ -27,6 +27,8 @@ object Store {
         ?.let { runCatching { Json.decodeFromString<StampConfig>(it) }.getOrNull() }
         ?: StampConfig().let { it.copy(visible = it.visible + Field.COORDINATES + Field.ACCURACY) }
     fun save(c: Context, v: StampConfig) = p(c).edit().putString("config", Json.encodeToString(v)).apply()
+    fun keepOriginal(c: Context) = p(c).getBoolean("keepOriginal", false)
+    fun setKeepOriginal(c: Context, v: Boolean) = p(c).edit().putBoolean("keepOriginal", v).apply()
     fun prefix(c: Context) = p(c).getString("prefix", "CamStamp") ?: "CamStamp"
     fun setPrefix(c: Context, v: String) = p(c).edit().putString("prefix", v).apply()
 }

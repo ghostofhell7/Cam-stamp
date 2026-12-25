@@ -152,6 +152,8 @@ class MainActivity : ComponentActivity() {
         withContext(Dispatchers.IO) {
             val image = Extras.render(this@MainActivity, Photos.decode(file, config.maxLongSide), record, config, heading = heading)
             val bytes = Photos.encode(image, config.extension)
+            if (Store.keepOriginal(this@MainActivity))
+                Photos.publish(this@MainActivity, file.readBytes(), "Asli_$now", ImageExt.JPG)
             val uri = Photos.publish(this@MainActivity, bytes, Store.prefix(this@MainActivity) + "_" + now, config.extension)
             AppDb.get(this@MainActivity).stamps().save(record.copy(renderedUri = uri, hash = record.computeHash(bytes)))
         }
