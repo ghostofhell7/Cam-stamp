@@ -93,6 +93,7 @@ fun App(camera: @Composable () -> Unit) {
                         Input("Date Time (yyyy-MM-dd HH:mm:ss)", f.time) { form = f.copy(time = it) }
                         Input("Latitude", f.lat) { form = f.copy(lat = it) }
                         Input("Longitude", f.lng) { form = f.copy(lng = it) }
+                        MapPicker(f.lat, f.lng) { a, b -> form = f.copy(lat = a, lng = b) }
                         Input("Altitude (m)", f.alt) { form = f.copy(alt = it) }
                         Input("Speed (km/h)", f.speed) { form = f.copy(speed = it) }
                         Input("Custom Text", f.custom) { form = f.copy(custom = it) }
@@ -139,14 +140,15 @@ private fun Custom() {
     var c by remember { mutableStateOf(Store.config(context)) }
     fun set(v: StampConfig) { c = v; Store.save(context, v) }
     Column(Modifier.verticalScroll(rememberScrollState())) {
+        LogoPicker(c) { set(it) }
         Text("Style"); Choice(StampStyle.entries, c.style) { set(c.copy(style = it)) }
         Text("Koordinat"); Choice(CoordFormat.entries, c.coordFormat) { set(c.copy(coordFormat = it)) }
         Text("File"); Choice(ImageExt.entries, c.extension) { set(c.copy(extension = it)) }
         Text("Format tanggal"); Choice(listOf("d MMM yyyy", "dd/MM/yyyy", "yyyy-MM-dd"), c.dateFormat) { set(c.copy(dateFormat = it)) }
         Text("Ukuran font"); Slider(c.fontSize, { set(c.copy(fontSize = it)) }, valueRange = 0.018f..0.05f)
         Text("Opacity background"); Slider(c.bgOpacity, { set(c.copy(bgOpacity = it)) })
-        // Logo, compass, dan map menyusul
-        (Field.entries - setOf(Field.LOGO, Field.COMPASS, Field.MAP, Field.LOCAL_TIME, Field.RECORD_ID)).forEach { f ->
+        // Compass di edit ulang menyusul
+        (Field.entries - setOf(Field.COMPASS, Field.LOCAL_TIME, Field.RECORD_ID)).forEach { f ->
             Row {
                 Text(f.name, Modifier.weight(1f))
                 Switch(f in c.visible, { on -> set(c.copy(visible = if (on) c.visible + f else c.visible - f)) })

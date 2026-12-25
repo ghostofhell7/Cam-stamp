@@ -26,7 +26,7 @@ import androidx.lifecycle.lifecycleScope
 import id.camstamp.camera.Photos
 import id.camstamp.data.*
 import id.camstamp.location.*
-import id.camstamp.render.StampRenderer
+import id.camstamp.render.Extras
 import id.camstamp.ui.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -119,7 +119,7 @@ class MainActivity : ComponentActivity() {
             configJson = Json.encodeToString(config)
         )
         withContext(Dispatchers.IO) {
-            val image = StampRenderer.render(Photos.decode(file, config.maxLongSide), record, config, heading = heading)
+            val image = Extras.render(this@MainActivity, Photos.decode(file, config.maxLongSide), record, config, heading = heading)
             val bytes = Photos.encode(image, config.extension)
             val uri = Photos.publish(this@MainActivity, bytes, Store.prefix(this@MainActivity) + "_" + now, config.extension)
             AppDb.get(this@MainActivity).stamps().save(record.copy(renderedUri = uri, hash = record.computeHash(bytes)))

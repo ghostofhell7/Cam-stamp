@@ -10,7 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import id.camstamp.camera.Photos
 import id.camstamp.data.*
 import id.camstamp.location.Geo
-import id.camstamp.render.StampRenderer
+import id.camstamp.render.Extras
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
@@ -87,7 +87,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             plusCode = if (lat != null && lng != null) Geo.plusCode(lat, lng) else "",
             customText = f.custom, tag = f.tag.trim(), configJson = Json.encodeToString(config),
             updatedAt = System.currentTimeMillis())
-        val image = StampRenderer.render(Photos.decode(File(r.originalPath), config.maxLongSide), r, config)
+        val image = Extras.render(c, Photos.decode(File(r.originalPath), config.maxLongSide), r, config)
         val bytes = Photos.encode(image, config.extension)
         val uri = Photos.publish(c, bytes, Store.prefix(c) + "_" + r.updatedAt, config.extension)
         dao.save(r.copy(renderedUri = uri, hash = r.computeHash(bytes)))
