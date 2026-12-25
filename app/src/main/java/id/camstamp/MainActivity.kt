@@ -82,6 +82,9 @@ class MainActivity : ComponentActivity() {
         var busy by remember { mutableStateOf(false) }
         var grid by remember { mutableStateOf(false) }
         var timer by remember { mutableIntStateOf(0) }
+        var config by remember { mutableStateOf(Store.config(context)) }
+        var preview by remember { mutableStateOf<String?>(null) }
+        preview?.let { ResultPreview(it) { preview = null } }
         DisposableEffect(Unit) {
             val tracker = LocationTracker(context)
             val compass = Compass(context) { heading = it }
@@ -94,6 +97,7 @@ class MainActivity : ComponentActivity() {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 AndroidView(factory = { PreviewView(it).apply { controller = camera } },
                     modifier = Modifier.fillMaxSize())
+                LiveStamp(config, fix, heading)
                 if (grid) Canvas(Modifier.fillMaxSize()) {
                     for (i in 1..2) {
                         val x = size.width * i / 3
@@ -112,11 +116,11 @@ class MainActivity : ComponentActivity() {
                     if (camera.initializationFuture.isDone && camera.hasCamera(next)) camera.cameraSelector = next
                 }) { Text("Ganti kamera") }
             }
+            QuickToggles(config) { config = it; Store.save(context, it) }
             Text(status, Modifier.padding(8.dp))
             Button(modifier = Modifier.fillMaxWidth().padding(8.dp), enabled = !busy, onClick = { scope.launch {
                 busy = true
                 for (i in timer downTo 1) { status = "$i..."; delay(1000) }
-                busy = false
                 val now = System.currentTimeMillis()
                 val loc = fix
                 val dir = heading
@@ -127,16 +131,17 @@ class MainActivity : ComponentActivity() {
                         override fun onImageSaved(r: ImageCapture.OutputFileResults) {
                             lifecycleScope.launch {
                                 status = runCatching { save(file, now, loc, dir) }
-                                    .fold({ "Tersimpan di galeri" }, { "Gagal: ${it.message}" })
+                                    .fold({ preview = it; "Tersimpan di galeri" }, { "Gagal: ${it.message}" })
+                                busy = false
                             }
                         }
-                        override fun onError(e: ImageCaptureException) { status = "Gagal: ${e.message}" }
+                        override fun onError(e: ImageCaptureException) { status = "Gagal: ${e.message}"; busy = false }
                     })
             } }) { Text("Ambil foto") }
         }
     }
 
-    private suspend fun save(file: File, now: Long, loc: Location?, heading: Float?) {
+    private suspend fun save(file: File, now: Long, loc: Location?, heading: Float?): String {
         val config = Store.config(this)
         val record = StampRecord(
             originalPath = file.path, name = "Foto $now", takenAt = now,
@@ -149,13 +154,14 @@ class MainActivity : ComponentActivity() {
             plusCode = loc?.let { Geo.plusCode(it.latitude, it.longitude) } ?: "",
             configJson = Json.encodeToString(config)
         )
-        withContext(Dispatchers.IO) {
+        return withContext(Dispatchers.IO) {
             val image = Extras.render(this@MainActivity, Photos.decode(file, config.maxLongSide), record, config, heading = heading)
             val bytes = Photos.encode(image, config.extension)
             if (Store.keepOriginal(this@MainActivity))
                 Photos.publish(this@MainActivity, file.readBytes(), "Asli_$now", ImageExt.JPG)
             val uri = Photos.publish(this@MainActivity, bytes, Store.prefix(this@MainActivity) + "_" + now, config.extension)
             AppDb.get(this@MainActivity).stamps().save(record.copy(renderedUri = uri, hash = record.computeHash(bytes)))
+            uri
         }
     }
 }
