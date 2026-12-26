@@ -1,0 +1,207 @@
+<!doctype html><html lang="id" data-theme="aurora"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1220"><title>CamStamp by Andrian</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Montserrat:wght@400..800&family=Inter:wght@400..800&family=Nunito:wght@400..800&family=Space+Grotesk:wght@400..700&family=Oswald:wght@400..700&family=Bebas+Neue&family=Playfair+Display:wght@400..800&family=Pacifico&family=Roboto+Mono:wght@400..700&display=swap">
+<style>
+:root,[data-theme=aurora]{--bg:#0d1220;--pn:#161d33;--card:#1a2340;--t:#f2f4fa;--mut:#9aa6c4;--p:#ff4d6d;--p2:#ffb703;--on:#fff;--g:#ffffff14;--line:#ffffff22;--glow:#ff4d6d38}
+[data-theme=ocean]{--bg:#06202b;--pn:#0b2d3b;--card:#0f3a4c;--t:#eafaff;--mut:#8fbccc;--p:#00d4ff;--p2:#3a7bff;--on:#03131a;--g:#ffffff14;--line:#ffffff22;--glow:#00d4ff30}
+[data-theme=sunset]{--bg:#1a0b2b;--pn:#261540;--card:#32205a;--t:#fff0f8;--mut:#c2a6dc;--p:#ff5f9e;--p2:#ffa94d;--on:#fff;--g:#ffffff14;--line:#ffffff22;--glow:#ff5f9e38}
+[data-theme=forest]{--bg:#0a1d15;--pn:#0f2b20;--card:#143a2b;--t:#ecfff6;--mut:#8fc4ac;--p:#2ee59d;--p2:#c6f432;--on:#05160e;--g:#ffffff14;--line:#ffffff22;--glow:#2ee59d30}
+[data-theme=amoled]{--bg:#000;--pn:#0e0e0e;--card:#161616;--t:#fff;--mut:#9a9a9a;--p:#f5f5f5;--p2:#8a8a8a;--on:#000;--g:#ffffff14;--line:#ffffff22;--glow:#ffffff18}
+[data-theme=light]{--bg:#f2f4fa;--pn:#fff;--card:#fff;--t:#141a2a;--mut:#5d6784;--p:#ff4d6d;--p2:#ff9f1c;--on:#fff;--g:#0000000d;--line:#00000020;--glow:#ff4d6d30}
+:root{--grad:linear-gradient(135deg,var(--p),var(--p2))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html{font-size:clamp(14px,3.9vw,17px)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font-family:var(--ui,system-ui,sans-serif);overflow:hidden}
+#app{height:100%;max-width:34rem;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}.scroll{flex:1;overflow:auto;padding:.4rem 1.1rem 1.4rem}
+.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit;border:0;background:var(--g);border-radius:.8rem;padding:.6rem .85rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.ib{width:2.5rem;height:2.5rem;padding:0}.pri{background:var(--grad);color:var(--on);font-weight:700}.full{width:100%;margin:.5rem 0}
+.mut,small{color:var(--mut)}
+header{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem}header b{font-size:1.1rem}.sp{flex:1}
+.brand{display:flex;align-items:center;gap:.55rem;margin:.3rem 0 .9rem}.logo{width:2.1rem;height:2.1rem;border-radius:.6rem}
+.bn{font-weight:800;font-size:1.15rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.by{font-size:.8rem;color:var(--mut);padding:.12rem .55rem;border:1px solid var(--line);border-radius:2rem}
+h1{font-size:1.9rem;line-height:1.1;margin:.2rem 0;letter-spacing:-.02em}
+.hero{position:relative;overflow:hidden;width:100%;margin:1.1rem 0 .8rem;padding:1.3rem;border-radius:1.5rem;background:var(--grad);color:var(--on);justify-content:space-between;text-align:left;box-shadow:0 .9rem 2rem var(--glow)}
+.hero::before{content:'';position:absolute;right:-2.2rem;top:-3.2rem;width:10rem;height:10rem;border-radius:50%;background:#ffffff26}
+.hero::after{content:'';position:absolute;right:3rem;bottom:-4rem;width:7rem;height:7rem;border-radius:50%;background:#ffffff1a}
+.ht{display:flex;flex-direction:column;gap:.25rem;position:relative;z-index:1}.ht b{font-size:1.4rem}.ht small{color:inherit;opacity:.88}
+.orb{position:relative;z-index:1;width:3.6rem;height:3.6rem;border-radius:50%;background:#ffffff38;display:grid;place-items:center}.orb .i{width:1.8rem;height:1.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:.9rem;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}
+.sm{justify-content:flex-start;font-weight:600;font-size:.9rem}.sm .i{color:var(--p);width:1.4rem;height:1.4rem}
+.live{position:relative;overflow:hidden;display:block;min-height:8.4rem}
+.live canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.live:has(canvas)::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--card) 5%,transparent 85%)}
+.live .in{position:relative;z-index:1;display:flex;flex-direction:column;gap:.25rem}
+.lb{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--mut)}.lb .i{color:var(--p)}
+.lb em{margin-left:auto;font-style:normal;font-size:.68rem;padding:.1rem .5rem;border-radius:1rem;background:var(--grad);color:var(--on);font-weight:700}
+.live b{font-size:.95rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.live .big{font-size:1.7rem;font-variant-numeric:tabular-nums;margin-top:.3rem}.live small{font-size:.75rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.9rem 0}
+.tiles button{flex-direction:column;background:none;padding:.3rem;gap:.4rem}
+.tiles .ic{width:3.3rem;height:3.3rem;border-radius:1.1rem;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--p)}.tiles .ic .i{width:1.5rem;height:1.5rem}.tiles small{font-size:.75rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.7rem;text-align:center}.stats b{display:block;font-size:1.3rem}.stats small{font-size:.75rem}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:1.3rem 0 .5rem}.sec h3{margin:0;font-size:1.05rem}.lnk{background:none;color:var(--p);padding:.2rem;font-weight:600}
+.rc{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.3rem}.rc img{width:6.5rem;height:8.5rem;object-fit:cover;border-radius:1rem;flex:none;border:1px solid var(--line)}
+.empty{padding:1.4rem;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:1rem;width:100%}
+#stage{flex:1;min-height:0;position:relative;margin:0 .7rem;border-radius:1.5rem;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 .8rem 2.6rem var(--glow)}
+#view{width:100%;height:100%;object-fit:contain;display:block}
+#vid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#cd{position:absolute;inset:0;display:grid;place-items:center;font-size:8rem;font-weight:800;color:#fff;text-shadow:0 0 30px #000}
+#msg{position:absolute;left:.8rem;right:.8rem;top:.8rem;text-align:center;font-size:.85rem;color:#fff;background:#000b;border-radius:.7rem;padding:.45rem;transition:opacity .4s}
+#stage.flash::after{content:'';position:absolute;inset:0;background:#fff;animation:f .3s forwards}@keyframes f{to{opacity:0}}
+#chips{display:flex;gap:.5rem;padding:.7rem .7rem .3rem;overflow-x:auto}
+.chip{flex:0 0 auto;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--line);font-size:.88rem}.chip .i{color:var(--p)}
+#bar{display:flex;justify-content:space-around;align-items:center;padding:.4rem 1.2rem calc(.9rem + env(safe-area-inset-bottom))}
+#shut{width:5rem;height:5rem;border-radius:50%;border:.3rem solid var(--t);background:var(--grad);box-shadow:0 0 2rem var(--glow);padding:0}#shut:active{transform:scale(.9)}
+.rb{width:3.4rem;height:3.4rem;border-radius:50%;padding:0}.rb .i{width:1.5rem;height:1.5rem}
+#gl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.ph{position:relative}.ph img{width:100%;border-radius:1rem;display:block}.ph div{position:absolute;right:.4rem;bottom:.4rem;display:flex;gap:.35rem}.ph a{background:#000b;color:#fff;border-radius:.6rem;padding:.4rem .5rem;display:grid}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:.3rem 1rem;margin:.8rem 0}.grp h4{margin:.8rem 0 .2rem;color:var(--mut);font-weight:600;font-size:.85rem}
+.lrow{width:100%;justify-content:flex-start;background:none;padding:.85rem 0;border-bottom:1px solid var(--line);border-radius:0;gap:.7rem}.lrow:last-child{border:0}.lrow .i:first-child{color:var(--p)}.lrow .i:last-child{margin-left:auto;opacity:.5}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:.3rem 0 .8rem}.th{flex-direction:column;background:none;gap:.3rem}.th i{width:2.7rem;height:2.7rem;border-radius:50%}.th.on i{outline:2px solid var(--t);outline-offset:3px}.th small{font-size:.75rem}
+#tabs{display:flex;align-items:center;justify-content:space-around;padding:.35rem .4rem calc(.45rem + env(safe-area-inset-bottom));background:var(--pn);border-top:1px solid var(--line)}
+#tabs button{background:none;flex-direction:column;gap:.15rem;font-size:.68rem;color:var(--mut);padding:.3rem .5rem;min-width:3.6rem}#tabs .i{width:1.5rem;height:1.5rem}#tabs button.on{color:var(--p)}
+#tabs #fab{background:var(--grad);color:var(--on);width:3.7rem;height:3.7rem;border-radius:50%;margin-top:-1.7rem;padding:0;box-shadow:0 .4rem 1.2rem var(--glow),0 0 0 .3rem var(--bg)}#tabs #fab .i{width:1.7rem;height:1.7rem}
+.sheet{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.panel{width:100%;max-width:34rem;max-height:90%;overflow:auto;background:var(--pn);border-radius:1.6rem 1.6rem 0 0;padding:.4rem 1rem calc(1.6rem + env(safe-area-inset-bottom));border-top:2px solid var(--p)}
+.panel h3{display:flex;justify-content:space-between;align-items:center;margin:.7rem 0}.panel h4{margin:1rem 0 .4rem;opacity:.8}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.7rem 0}.row select,.row input:not([type=checkbox]){width:55%}
+input,select,textarea{background:var(--g);color:var(--t);border:1px solid var(--line);border-radius:.7rem;padding:.65rem;font:inherit;width:100%}
+input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--p)}input[type=color]{padding:.1rem;height:2.5rem}input[type=range]{accent-color:var(--p);padding:0}
+.line{display:flex;gap:.5rem;margin:.5rem 0}.line>button{flex:0 0 auto}
+.seg{display:flex;gap:.5rem}.seg label{flex:1;text-align:center;background:var(--g);border-radius:.7rem;padding:.65rem}.seg input{display:none}.seg label:has(:checked){background:var(--grad);color:var(--on);font-weight:700}
+#map{height:15.5rem;border-radius:1rem;margin:.5rem 0}.pin{width:1.6rem;height:1.6rem;background:var(--p);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;margin:-2.1rem 0 0 -.8rem;box-shadow:0 3px 10px #0008}
+.pl{display:flex;justify-content:space-between;gap:.6rem;align-items:center;background:var(--g);border-radius:.7rem;padding:.55rem .75rem;margin:.4rem 0}.pl span{flex:1}.pl small{display:block}.pl b{padding:0 .4rem;cursor:pointer}
+.leaflet-container{background:#222}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+</defs></svg>
+<div id="app">
+
+<section class="view" id="v-home"><div class="scroll">
+<div class="brand"><img class="logo" src="icon.svg" alt=""><span class="bn">CamStamp</span><span class="by">by Andrian</span></div>
+<h1 id="greet" class="dyn"></h1>
+<p class="mut" style="margin:.2rem 0">Abadikan momen dengan stempel waktu &amp; lokasi</p>
+<button class="hero" data-go="cam"><span class="ht"><b>Ambil Foto</b><small>Kamera dengan stempel waktu &amp; lokasi</small></span><span class="orb"><ico n="camera"></ico></span></button>
+<div class="two"><button class="card sm imp"><ico n="image"></ico><span>Stamp foto galeri</span></button><button class="card sm" data-o="loc"><ico n="pin"></ico><span>Pilih di peta</span></button></div>
+<div class="two">
+<button class="card live" data-o="loc"><canvas id="miniMap"></canvas><div class="in"><div class="lb"><ico n="pin"></ico><span>Lokasi</span><em id="hMode" class="dyn"></em></div><b id="hLoc" class="dyn"></b><small id="hCoord" class="dyn"></small></div></button>
+<button class="card live" data-o="time"><div class="in"><div class="lb"><ico n="clock"></ico><span>Waktu</span><em id="hTm" class="dyn"></em></div><b id="hTime" class="dyn big"></b><small id="hDate" class="dyn"></small></div></button>
+</div>
+<div class="tiles">
+<button data-o="loc"><span class="ic"><ico n="pin"></ico></span><small>Lokasi</small></button>
+<button data-o="time"><span class="ic"><ico n="clock"></ico></span><small>Waktu</small></button>
+<button data-o="sty"><span class="ic"><ico n="palette"></ico></span><small>Gaya</small></button>
+<button data-o="opt"><span class="ic"><ico n="sliders"></ico></span><small>Opsi</small></button>
+</div>
+<div class="stats"><div><b id="nPhotos" class="dyn">0</b><small>Foto</small></div><div><b id="nIdx" class="dyn">1</b><small>Berikutnya</small></div><div><b id="nPlaces" class="dyn">0</b><small>Tempat</small></div></div>
+<div class="sec"><h3>Foto terbaru</h3><button class="lnk" data-go="gal">Lihat semua</button></div>
+<div id="rc" class="rc dyn"></div>
+</div></section>
+
+<section class="view" id="v-cam" hidden>
+<header><button class="ib" data-go="home"><ico n="back"></ico></button><b>Kamera</b><span class="sp"></span><button class="ib imp"><ico n="image"></ico></button></header>
+<main id="stage"><canvas id="view"></canvas><video id="vid" playsinline muted autoplay></video><div id="cd" class="dyn" hidden></div><div id="msg" class="dyn" style="opacity:0"></div></main>
+<nav id="chips"><button class="chip dyn" id="cLoc" data-o="loc"></button><button class="chip dyn" id="cTime" data-o="time"></button><button class="chip" data-o="sty"><ico n="palette"></ico><span>Gaya</span></button><button class="chip" data-o="opt"><ico n="sliders"></ico><span>Opsi</span></button></nav>
+<footer id="bar"><button class="rb" id="bFlip"><ico n="flip"></ico></button><button id="shut" aria-label="Shutter"></button><button class="rb" data-go="gal"><ico n="image"></ico></button></footer>
+</section>
+
+<section class="view" id="v-gal" hidden><header><b>Galeri</b></header><div class="scroll"><div id="gl" class="dyn"></div></div></section>
+
+<section class="view" id="v-set" hidden><header><b>Pengaturan</b></header><div class="scroll">
+<div class="grp"><h4>Tampilan</h4>
+<label class="row"><span>Bahasa</span><select data-k="ui"><option value="id">Indonesia</option><option value="en">English</option></select></label>
+<label class="row"><span>Font aplikasi</span><select data-k="uf" class="dyn"></select></label>
+<h4>Tema</h4><div id="themes" class="themes dyn"></div></div>
+<div class="grp"><h4>Pengaturan stempel</h4>
+<button class="lrow" data-o="sty"><ico n="palette"></ico><span>Gaya stempel</span><ico n="chev"></ico></button>
+<button class="lrow" data-o="opt"><ico n="sliders"></ico><span>Opsi kamera</span><ico n="chev"></ico></button>
+<button class="lrow" data-o="loc"><ico n="pin"></ico><span>Lokasi</span><ico n="chev"></ico></button>
+<button class="lrow" data-o="time"><ico n="clock"></ico><span>Waktu</span><ico n="chev"></ico></button></div>
+<div class="grp"><h4>Tentang</h4><div class="brand" style="margin:.5rem 0"><img class="logo" src="icon.svg" alt=""><span class="bn">CamStamp</span><span class="by">by Andrian</span></div><small>Kamera stempel waktu &amp; lokasi</small> <small>· v2.0</small><div style="height:.7rem"></div></div>
+</div></section>
+
+<nav id="tabs">
+<button data-go="home" class="on"><ico n="home"></ico><span>Beranda</span></button>
+<button data-go="gal"><ico n="image"></ico><span>Galeri</span></button>
+<button id="fab" data-go="cam" aria-label="Kamera"><ico n="camera"></ico></button>
+<button data-o="loc"><ico n="pin"></ico><span>Lokasi</span></button>
+<button data-go="set"><ico n="gear"></ico><span>Pengaturan</span></button>
+</nav>
+</div>
+<input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="fjson" accept=".json" hidden>
+
+<div class="sheet" id="sheet" hidden>
+<div class="panel" id="p-loc" hidden><h3><span>Lokasi</span><button class="x ib"><ico n="x"></ico></button></h3>
+<div id="map"></div>
+<div class="line"><input id="q" placeholder="Cari alamat / tempat…"><button id="bq" class="pri"><ico n="search"></ico><span>Cari</span></button></div><div id="res" class="dyn"></div>
+<button id="bgps" class="pri full"><ico n="gps"></ico><span>Pakai GPS saya (live)</span></button>
+<label class="row"><span>Alamat otomatis dari titik peta</span><input type="checkbox" data-k="autoAddr"></label>
+<textarea id="addr" rows="4" placeholder="Alamat — bisa diedit. 1 baris = 1 baris di foto"></textarea>
+<div class="line"><input id="lat" inputmode="decimal" placeholder="Lat"><input id="lng" inputmode="decimal" placeholder="Lng"><button id="bll">OK</button></div>
+<small>Ketuk peta atau geser pin. Tempel “lat, lng” di kolom Lat juga bisa.</small>
+<h4>Riwayat &amp; favorit (tersimpan otomatis)</h4><div id="places" class="dyn"></div></div>
+
+<div class="panel" id="p-time" hidden><h3><span>Waktu</span><button class="x ib"><ico n="x"></ico></button></h3>
+<div class="seg"><label><input type="radio" name="tm" value="live">Live</label><label><input type="radio" name="tm" value="custom">Kustom</label></div>
+<div class="line"><input type="datetime-local" step="1" id="tin"></div>
+<label class="row"><span>Waktu terus berjalan</span><input type="checkbox" data-k="trun"></label>
+<div class="line"><button data-add="-86400000">−1 hari</button><button data-add="-3600000">−1 jam</button><button data-add="3600000">+1 jam</button><button data-add="86400000">+1 hari</button></div>
+<label class="row"><span>Format</span><select id="fmt" data-k="fmt" data-n class="dyn"></select></label>
+<label class="row"><span>Bahasa tanggal</span><select data-k="lang"><option value="en">English</option><option value="id">Indonesia</option></select></label>
+<label class="row"><span>Tampilkan waktu</span><input type="checkbox" data-k="showTime"></label></div>
+
+<div class="panel" id="p-sty" hidden><h3><span>Gaya stempel</span><button class="x ib"><ico n="x"></ico></button></h3>
+<label class="row"><span>Font stempel</span><select data-k="sf" class="dyn"></select></label>
+<label class="row"><span>Warna teks</span><input type="color" data-k="color"></label>
+<label class="row"><span>Ukuran teks</span><select data-k="size" data-n><option value="0">Tiny</option><option value="1">Small</option><option value="2">Medium</option><option value="3">Big</option><option value="4">Huge</option><option value="5">Huger</option></select></label>
+<label class="row"><span>Posisi</span><select data-k="pos"><option value="br">Kanan bawah</option><option value="bc">Tengah bawah</option><option value="bl">Kiri bawah</option><option value="tr">Kanan atas</option><option value="tc">Tengah atas</option><option value="tl">Kiri atas</option><option value="c">Tengah</option></select></label>
+<label class="row"><span>Latar teks</span><input type="range" min="0" max="80" data-k="bgOp" data-n></label>
+<label class="row"><span>Mini peta</span><input type="checkbox" data-k="showMap"></label>
+<label class="row"><span>Gaya peta</span><select data-k="mapStyle"><option value="dark">Gelap</option><option value="light">Terang</option></select></label>
+<label class="row"><span>Zoom peta</span><input type="range" min="13" max="19" data-k="mapZoom" data-n></label>
+<label class="row"><span>Koordinat</span><select data-k="coord" data-n><option value="0">Desimal</option><option value="1">Derajat-menit-detik</option><option value="2">Pendek</option><option value="3">Sembunyikan</option></select></label>
+<label class="row"><span>Tampilkan alamat</span><input type="checkbox" data-k="showAddr"></label>
+<label class="row"><span>Nomor urut foto</span><input type="checkbox" data-k="showIdx"></label>
+<textarea data-k="note" rows="3" placeholder="Catatan/proyek/nama petugas (multi-baris)"></textarea>
+<label class="row"><span>Garis bantu</span><input type="checkbox" data-k="grid"></label>
+<label class="row"><span>Cermin kamera depan</span><input type="checkbox" data-k="mirror"></label></div>
+
+<div class="panel" id="p-opt" hidden><h3><span>Opsi kamera</span><button class="x ib"><ico n="x"></ico></button></h3>
+<label class="row"><span>Resolusi</span><select data-k="res"><option value="4032x3024">Maks 4:3 (12MP)</option><option value="1920x1440">4:3 (2.8MP)</option><option value="3840x2160">16:9 4K</option><option value="1920x1080">16:9 FHD</option><option value="1280x720">16:9 HD</option></select></label>
+<label class="row"><span>Kualitas JPEG</span><input type="range" min="60" max="100" data-k="q" data-n></label>
+<label class="row"><span>Timer</span><select data-k="timer" data-n><option value="0">Mati</option><option value="3">3 detik</option><option value="5">5 detik</option><option value="10">10 detik</option></select></label>
+<label class="row"><span>Unduh otomatis tiap jepret</span><input type="checkbox" data-k="autoDl"></label>
+<label class="row"><span>Awalan nama file</span><input data-k="prefix"></label>
+<div class="line"><button id="rIdx">Reset nomor urut</button><button id="bExp">Ekspor pengaturan</button><button id="bJson">Impor</button></div>
+<button class="full" id="bReset">Reset semua pengaturan</button>
+<small>Semua perubahan peta, waktu, dan gaya tersimpan otomatis di perangkat.</small></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,27 +1,24 @@
-# Cam Stamp
-GPS timestamp camera, tanpa iklan. Peta memakai OSMDroid (tanpa API key).
+# CamStamp 📍🕒
+Kamera stempel waktu + lokasi (PWA, tanpa build). Lokasi bisa diedit dari peta, waktu bisa diubah, semua tersimpan otomatis.
 
-## Struktur
-    .github/workflows/android.yml
-    app/src/main/java/id/camstamp/
-      data/      Room, StampConfig        (Fase 1)
-      camera/ location/ render/           (Fase 2)
-      ui/{home,list,add,custom,setting} export/  (Fase 3)
+## Cara pakai (3 langkah)
+1. Buat repo baru di GitHub (mis. `camstamp`), lalu unggah semua isi folder ini
+   (atau jalankan `./deploy.sh https://github.com/USERNAME/camstamp.git`).
+2. Repo → **Settings → Pages → Source: GitHub Actions**.
+3. Buka `https://USERNAME.github.io/camstamp/` di Chrome Android → menu ⋮ → **Instal aplikasi**.
 
-## Build
-Push ke GitHub, lalu unduh APK/AAB dari tab Actions. Lokal: buka di Android Studio
-(JDK 17, Gradle 8.13).
+> Kamera & GPS hanya jalan lewat HTTPS (GitHub Pages sudah HTTPS). Jangan buka `index.html` langsung dari file.
 
-## Secrets (opsional, untuk release bertanda tangan)
-`KEYSTORE_BASE64` (`base64 -w0 release.jks`), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
-Tanpa ini APK release tidak bisa di-install; pakai APK debug.
+## Fitur (v2: beranda dashboard, 6 tema, 12 font, bahasa Indonesia/English di Pengaturan)
+- Stempel: waktu (8 format, EN/ID), alamat multi-baris, koordinat (desimal/DMS), catatan, nomor urut, mini peta (gelap/terang)
+- Lokasi: GPS live, ketuk peta / geser pin, cari alamat, ketik koordinat, alamat otomatis (bisa diedit), riwayat otomatis + favorit
+- Waktu: live / kustom, jalan terus dari waktu kustom, tombol ±1 jam/hari
+- Gaya: warna, 6 ukuran, 7 posisi, latar teks, garis bantu, cermin kamera depan
+- Opsi: resolusi hingga 12MP, kualitas JPEG, timer, unduh otomatis, awalan nama file, ekspor/impor pengaturan
+- Galeri internal (unduh, bagikan, hapus) dan **Stamp foto galeri** (batch)
+- Semua perubahan tersimpan otomatis; bisa offline setelah dibuka sekali (peta & alamat butuh internet)
 
-## Izin runtime (diminta mulai Fase 2)
-- [ ] CAMERA
-- [ ] Lokasi presisi + kasar (tetap jalan bila hanya kasar)
-- [ ] ACCESS_MEDIA_LOCATION (GPS dari foto galeri, Android 10+)
-- [ ] WRITE_EXTERNAL_STORAGE (hanya Android 8-9)
+## APK (eksperimental)
+Actions → **Build APK** → Run workflow → unduh artifact `camstamp-apk`. Belum diuji; PWA adalah jalur utama.
 
-## Tes di HP
-1. Aktifkan USB debugging, lalu `adb install app-debug.apk`.
-2. Fase 1: aplikasi terbuka, tema ikut Light/Dark.
+Data peta © OpenStreetMap contributors, © CARTO. Alamat via Nominatim (batasi pemakaian wajar).
