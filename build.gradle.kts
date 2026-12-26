@@ -1,7 +1,29 @@
 plugins {
-    id("com.android.application") version "8.11.1" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.20" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.1.20" apply false
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.1.20" apply false
-    id("com.google.devtools.ksp") version "2.1.20-2.0.1" apply false
+    id("com.android.application")
+}
+
+android {
+    namespace = "com.andrian.camstamp"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.andrian.camstamp"
+        minSdk = 29
+        targetSdk = 34
+        versionCode = 1
+        versionName = "2.1"
+    }
+
+    buildTypes {
+        release { isMinifyEnabled = false }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation("androidx.webkit:webkit:1.11.0")
 }

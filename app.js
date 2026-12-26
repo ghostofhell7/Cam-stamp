@@ -103,7 +103,7 @@ const n=S.cmode==='burst'?S.burst:1;
 for(let k=0;k<n;k++){const w=vid.videoWidth,h=vid.videoHeight,c=document.createElement('canvas');c.width=w;c.height=h;frame(c.getContext('2d'),vid,w,h,S.mirror&&S.facing==='user');flash();await finish(c);if(k<n-1)await sleep(250)}
 toast(n>1?n+' '+t('foto burst tersimpan')+' ✔':'Foto tersimpan di galeri ✔');busy=false}
 async function toggleFlash(){const tr=stream&&stream.getVideoTracks()[0];if(!tr)return;const cap=tr.getCapabilities?tr.getCapabilities():{};if(!cap.torch)return toast('Flash tidak didukung di kamera ini');torch=!torch;try{await tr.applyConstraints({advanced:[{torch}]});$('#cFlash').classList.toggle('on',torch)}catch{torch=false;toast('Flash tidak didukung di kamera ini')}}
-function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function dl(blob,name){if(window.CamStampAndroid){const r=new FileReader();r.onload=()=>window.CamStampAndroid.save(name,blob.type||'application/octet-stream',String(r.result).split(',')[1]||'');r.readAsDataURL(blob);return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('#file').onchange=async e=>{const fs=[...e.target.files];let n=0;for(const f of fs){try{const im=await createImageBitmap(f,{imageOrientation:'from-image'}),sc=Math.min(1,4096/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);await finish(c);n++;toast(t('Memproses')+` ${n}/${fs.length}…`)}catch{toast(t('Gagal memproses')+' '+f.name)}}e.target.value='';if(n)toast(n+' '+t('foto distempel')+' ✔')};
 
 /* ---- galeri (IndexedDB) ---- */
@@ -234,7 +234,7 @@ $('#bReset').onclick=()=>{if(confirm(t('Reset semua pengaturan? (galeri tidak di
 $$('ico').forEach(e=>e.outerHTML=ic(e.getAttribute('n')));
 fillSel();applyTheme();renderThemes();applyFonts();fillFmt();bind();loadLogo();buildQR();buildBC();syncTime();buildMap();loop();setInterval(tick,1000);applyLang();renderModes();go('home');
 if(S.mode==='gps')gps();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.CamStampAndroid)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---- fitur tambahan: template, preset, editor, ekspor ---- */
 function renderTpl(){const T=TPL[S.tpl]||TPL.none;$('#tplF').innerHTML=T.f.map(([k,l,o])=>{const key=S.tpl+'.'+k,v=S.tv[key]||'';return o?`<label class="row"><span>${esc(t(l))}</span><select data-tf="${key}"><option value=""></option>${o.map(x=>`<option value="${esc(x)}"${v===x?' selected':''}>${esc(t(x))}</option>`).join('')}</select></label>`:`<label class="row"><span>${esc(t(l))}</span><input data-tf="${key}" value="${esc(v)}"></label>`}).join('')}
