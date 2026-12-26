@@ -1,85 +1,105 @@
-<!doctype html><html lang="id" data-theme="aurora"><head>
+<!doctype html><html lang="id" data-theme="ungu"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d1220"><title>CamStamp by Andrian</title>
+<meta name="theme-color" content="#0b0a1f"><title>Cam Stamp by Andrian</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Montserrat:wght@400..800&family=Inter:wght@400..800&family=Nunito:wght@400..800&family=Space+Grotesk:wght@400..700&family=Oswald:wght@400..700&family=Bebas+Neue&family=Playfair+Display:wght@400..800&family=Pacifico&family=Roboto+Mono:wght@400..700&display=swap">
 <style>
-:root,[data-theme=aurora]{--bg:#0d1220;--pn:#161d33;--card:#1a2340;--t:#f2f4fa;--mut:#9aa6c4;--p:#ff4d6d;--p2:#ffb703;--on:#fff;--g:#ffffff14;--line:#ffffff22;--glow:#ff4d6d38}
-[data-theme=ocean]{--bg:#06202b;--pn:#0b2d3b;--card:#0f3a4c;--t:#eafaff;--mut:#8fbccc;--p:#00d4ff;--p2:#3a7bff;--on:#03131a;--g:#ffffff14;--line:#ffffff22;--glow:#00d4ff30}
-[data-theme=sunset]{--bg:#1a0b2b;--pn:#261540;--card:#32205a;--t:#fff0f8;--mut:#c2a6dc;--p:#ff5f9e;--p2:#ffa94d;--on:#fff;--g:#ffffff14;--line:#ffffff22;--glow:#ff5f9e38}
-[data-theme=forest]{--bg:#0a1d15;--pn:#0f2b20;--card:#143a2b;--t:#ecfff6;--mut:#8fc4ac;--p:#2ee59d;--p2:#c6f432;--on:#05160e;--g:#ffffff14;--line:#ffffff22;--glow:#2ee59d30}
-[data-theme=amoled]{--bg:#000;--pn:#0e0e0e;--card:#161616;--t:#fff;--mut:#9a9a9a;--p:#f5f5f5;--p2:#8a8a8a;--on:#000;--g:#ffffff14;--line:#ffffff22;--glow:#ffffff18}
-[data-theme=light]{--bg:#f2f4fa;--pn:#fff;--card:#fff;--t:#141a2a;--mut:#5d6784;--p:#ff4d6d;--p2:#ff9f1c;--on:#fff;--g:#0000000d;--line:#00000020;--glow:#ff4d6d30}
+:root,[data-theme=ungu]{--bg:#0b0a1f;--pn:#14122e;--card:#1a1740;--t:#f4f3ff;--mut:#a29fc9;--p:#7c5cff;--p2:#d7a8ff;--on:#fff;--herot:#1a0f45;--g:#ffffff14;--line:#ffffff1f;--glow:#7c5cff4d;--top:#6a4bff66}
+[data-theme=biru]{--bg:#060f24;--pn:#0c1a3a;--card:#102248;--t:#eef4ff;--mut:#93a7d1;--p:#2f7bff;--p2:#8fd8ff;--on:#fff;--herot:#06183a;--g:#ffffff14;--line:#ffffff1f;--glow:#2f7bff4d;--top:#2f7bff55}
+[data-theme=hijau]{--bg:#07170f;--pn:#0d2418;--card:#113021;--t:#effff6;--mut:#8dbfa4;--p:#1fbf75;--p2:#b4f2b0;--on:#04150b;--herot:#052612;--g:#ffffff14;--line:#ffffff1f;--glow:#1fbf754d;--top:#1fbf7544}
+[data-theme=terang]{--bg:#f3f1ff;--pn:#fff;--card:#fff;--t:#1a1640;--mut:#6a6791;--p:#7c5cff;--p2:#d7a8ff;--on:#fff;--herot:#1a0f45;--g:#00000010;--line:#00000020;--glow:#7c5cff38;--top:#7c5cff30}
+[data-theme=gelap]{--bg:#050505;--pn:#0e0e0e;--card:#161616;--t:#fff;--mut:#9a9a9a;--p:#8c7bff;--p2:#6fb0ff;--on:#fff;--herot:#06081a;--g:#ffffff14;--line:#ffffff1f;--glow:#8c7bff40;--top:#8c7bff30}
+[data-theme=sunset]{--bg:#1a0b2b;--pn:#261540;--card:#32205a;--t:#fff0f8;--mut:#c2a6dc;--p:#ff5f9e;--p2:#ffb25d;--on:#fff;--herot:#3a0b24;--g:#ffffff14;--line:#ffffff1f;--glow:#ff5f9e4d;--top:#ff5f9e55}
 :root{--grad:linear-gradient(135deg,var(--p),var(--p2))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html{font-size:clamp(14px,3.9vw,17px)}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font-family:var(--ui,system-ui,sans-serif);overflow:hidden}
 #app{height:100%;max-width:34rem;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
-.view{flex:1;min-height:0;display:flex;flex-direction:column}.scroll{flex:1;overflow:auto;padding:.4rem 1.1rem 1.4rem}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}.scroll{flex:1;overflow:auto;padding:.4rem 1.1rem 1.4rem}.nopad{padding:0 0 1.4rem}.pad{padding:0 1.1rem}
 .i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button{font:inherit;color:inherit;border:0;background:var(--g);border-radius:.8rem;padding:.6rem .85rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
-.ib{width:2.5rem;height:2.5rem;padding:0}.pri{background:var(--grad);color:var(--on);font-weight:700}.full{width:100%;margin:.5rem 0}
-.mut,small{color:var(--mut)}
-header{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem}header b{font-size:1.1rem}.sp{flex:1}
-.brand{display:flex;align-items:center;gap:.55rem;margin:.3rem 0 .9rem}.logo{width:2.1rem;height:2.1rem;border-radius:.6rem}
-.bn{font-weight:800;font-size:1.15rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.by{font-size:.8rem;color:var(--mut);padding:.12rem .55rem;border:1px solid var(--line);border-radius:2rem}
-h1{font-size:1.9rem;line-height:1.1;margin:.2rem 0;letter-spacing:-.02em}
-.hero{position:relative;overflow:hidden;width:100%;margin:1.1rem 0 .8rem;padding:1.3rem;border-radius:1.5rem;background:var(--grad);color:var(--on);justify-content:space-between;text-align:left;box-shadow:0 .9rem 2rem var(--glow)}
-.hero::before{content:'';position:absolute;right:-2.2rem;top:-3.2rem;width:10rem;height:10rem;border-radius:50%;background:#ffffff26}
-.hero::after{content:'';position:absolute;right:3rem;bottom:-4rem;width:7rem;height:7rem;border-radius:50%;background:#ffffff1a}
-.ht{display:flex;flex-direction:column;gap:.25rem;position:relative;z-index:1}.ht b{font-size:1.4rem}.ht small{color:inherit;opacity:.88}
-.orb{position:relative;z-index:1;width:3.6rem;height:3.6rem;border-radius:50%;background:#ffffff38;display:grid;place-items:center}.orb .i{width:1.8rem;height:1.8rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:.9rem;text-align:left}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}
-.sm{justify-content:flex-start;font-weight:600;font-size:.9rem}.sm .i{color:var(--p);width:1.4rem;height:1.4rem}
-.live{position:relative;overflow:hidden;display:block;min-height:8.4rem}
-.live canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.live:has(canvas)::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--card) 5%,transparent 85%)}
-.live .in{position:relative;z-index:1;display:flex;flex-direction:column;gap:.25rem}
-.lb{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--mut)}.lb .i{color:var(--p)}
-.lb em{margin-left:auto;font-style:normal;font-size:.68rem;padding:.1rem .5rem;border-radius:1rem;background:var(--grad);color:var(--on);font-weight:700}
-.live b{font-size:.95rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.live .big{font-size:1.7rem;font-variant-numeric:tabular-nums;margin-top:.3rem}.live small{font-size:.75rem}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.9rem 0}
-.tiles button{flex-direction:column;background:none;padding:.3rem;gap:.4rem}
-.tiles .ic{width:3.3rem;height:3.3rem;border-radius:1.1rem;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--p)}.tiles .ic .i{width:1.5rem;height:1.5rem}.tiles small{font-size:.75rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.7rem;text-align:center}.stats b{display:block;font-size:1.3rem}.stats small{font-size:.75rem}
-.sec{display:flex;justify-content:space-between;align-items:center;margin:1.3rem 0 .5rem}.sec h3{margin:0;font-size:1.05rem}.lnk{background:none;color:var(--p);padding:.2rem;font-weight:600}
-.rc{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.3rem}.rc img{width:6.5rem;height:8.5rem;object-fit:cover;border-radius:1rem;flex:none;border:1px solid var(--line)}
-.empty{padding:1.4rem;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:1rem;width:100%}
-#stage{flex:1;min-height:0;position:relative;margin:0 .7rem;border-radius:1.5rem;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 .8rem 2.6rem var(--glow)}
-#view{width:100%;height:100%;object-fit:contain;display:block}
-#vid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-#cd{position:absolute;inset:0;display:grid;place-items:center;font-size:8rem;font-weight:800;color:#fff;text-shadow:0 0 30px #000}
-#msg{position:absolute;left:.8rem;right:.8rem;top:.8rem;text-align:center;font-size:.85rem;color:#fff;background:#000b;border-radius:.7rem;padding:.45rem;transition:opacity .4s}
-#stage.flash::after{content:'';position:absolute;inset:0;background:#fff;animation:f .3s forwards}@keyframes f{to{opacity:0}}
-#chips{display:flex;gap:.5rem;padding:.7rem .7rem .3rem;overflow-x:auto}
-.chip{flex:0 0 auto;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--line);font-size:.88rem}.chip .i{color:var(--p)}
-#bar{display:flex;justify-content:space-around;align-items:center;padding:.4rem 1.2rem calc(.9rem + env(safe-area-inset-bottom))}
-#shut{width:5rem;height:5rem;border-radius:50%;border:.3rem solid var(--t);background:var(--grad);box-shadow:0 0 2rem var(--glow);padding:0}#shut:active{transform:scale(.9)}
-.rb{width:3.4rem;height:3.4rem;border-radius:50%;padding:0}.rb .i{width:1.5rem;height:1.5rem}
-#gl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.ph{position:relative}.ph img{width:100%;border-radius:1rem;display:block}.ph div{position:absolute;right:.4rem;bottom:.4rem;display:flex;gap:.35rem}.ph a{background:#000b;color:#fff;border-radius:.6rem;padding:.4rem .5rem;display:grid}
+.ib{width:2.6rem;height:2.6rem;padding:0;border-radius:50%}.pri{background:var(--grad);color:var(--on);font-weight:700}.full{width:100%;margin:.5rem 0}
+.mut,small{color:var(--mut)}.sp{flex:1}
+header.bh{display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem}header.bh b{font-size:1.2rem}.okb{background:var(--grad);color:var(--on)}
+/* beranda */
+.top{position:relative;padding:1rem 1.2rem 1.6rem;background:radial-gradient(90% 70% at 105% -5%,var(--top),transparent 65%),radial-gradient(60% 50% at -10% 30%,var(--top),transparent 70%)}
+.trow{display:flex;align-items:center;gap:.8rem}.logo3{width:4.2rem;height:4.2rem;filter:drop-shadow(0 .3rem .6rem #0006)}.ttl{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;flex:1}.ttl b{font-size:1.8rem;line-height:1;letter-spacing:-.02em}
+.by{font-size:.78rem;color:var(--mut);padding:.1rem .6rem;border:1px solid var(--line);border-radius:2rem}
+.gear{align-self:flex-start;background:none}.gear .i{width:1.6rem;height:1.6rem}
+.top h2{font-size:1.25rem;margin:1.1rem 0 .15rem}.tag{margin:0;color:var(--mut);font-size:.95rem;line-height:1.35;max-width:20rem}
+.hero{position:relative;width:100%;height:5.4rem;margin:1.6rem 0 .9rem;padding:0 1.3rem 0 7rem;border-radius:3rem;background:linear-gradient(90deg,var(--p),var(--p2));color:var(--herot);font-size:1.5rem;font-weight:800;justify-content:space-between;box-shadow:0 .8rem 2rem var(--glow)}
+.hcam{position:absolute;left:.7rem;top:50%;width:5.4rem;height:5.4rem;transform:translateY(-54%);filter:drop-shadow(0 .4rem .6rem #0006)}
+.spark{position:absolute;left:5.6rem;top:-.9rem;width:1.9rem;height:1.9rem;fill:#ffc94d}.hero .i{width:1.7rem;height:1.7rem}
+.outl{width:100%;height:3.4rem;border-radius:2rem;background:none;border:1.5px solid var(--p);font-weight:700;font-size:1rem}.outl .i{color:var(--p)}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.9rem 0}
+.tiles3 button{flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:.8rem .35rem;gap:.3rem;text-align:center;justify-content:flex-start}
+.tiles3 b{font-size:.74rem;font-weight:600;line-height:1.2}.tiles3 small{font-size:.66rem;min-height:.9rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{width:2.7rem;height:2.7rem;border-radius:50%;display:grid;place-items:center}.ic .i{width:1.35rem;height:1.35rem}
+.c1{background:#7c5cff30;color:#a48bff}.c2{background:#22c55e30;color:#3ddc84}.c3{background:#f9731630;color:#ff9b3d}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:1.3rem 0 .6rem}.sec h3{margin:0;font-size:1.05rem}.lnk{background:none;color:var(--mut);padding:.2rem;gap:.15rem}.lnk .i{width:1rem;height:1rem}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.feat button{flex-direction:column;padding:1rem .6rem;border-radius:1.1rem;gap:.5rem;font-weight:600;font-size:.85rem;line-height:1.2;text-align:center;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 24%,var(--card)),var(--card))}
+.feat .i{width:1.9rem;height:1.9rem;color:var(--fc)}
+.recent{display:flex;gap:.7rem;width:100%;padding:0;background:none;text-align:left;align-items:stretch}
+.rth{width:42%;aspect-ratio:3/4;border-radius:1.1rem;overflow:hidden;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);flex:none}.rth img,.rth video{width:100%;height:100%;object-fit:cover}
+.rinfo{flex:1;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:.9rem;display:flex;flex-direction:column;gap:.6rem;justify-content:center;min-width:0}
+.rl{display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;font-weight:600}.rl small{font-weight:400;font-size:.8rem}.rl .i{color:var(--mut);margin-top:.1rem}
+.gps{align-self:flex-start;font-size:.72rem;padding:.2rem .6rem;border-radius:.5rem;background:var(--g);color:var(--mut)}.gps.ok{background:#22c55e26;color:#3ddc84}
 .grp{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:.3rem 1rem;margin:.8rem 0}.grp h4{margin:.8rem 0 .2rem;color:var(--mut);font-weight:600;font-size:.85rem}
+.srow{display:flex;align-items:center;gap:.7rem;padding:.8rem 0;border-bottom:1px solid var(--line)}.srow:last-child{border:0}.srow>.i:first-child{color:var(--p);width:1.3rem;height:1.3rem}.srow>span{flex:1}
+.sel{width:auto!important;max-width:50%;background:none;border:0;text-align:right;color:var(--mut);padding:.2rem}.mini{padding:.4rem .8rem;font-size:.85rem}
 .lrow{width:100%;justify-content:flex-start;background:none;padding:.85rem 0;border-bottom:1px solid var(--line);border-radius:0;gap:.7rem}.lrow:last-child{border:0}.lrow .i:first-child{color:var(--p)}.lrow .i:last-child{margin-left:auto;opacity:.5}
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:.3rem 0 .8rem}.th{flex-direction:column;background:none;gap:.3rem}.th i{width:2.7rem;height:2.7rem;border-radius:50%}.th.on i{outline:2px solid var(--t);outline-offset:3px}.th small{font-size:.75rem}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.3rem 0 .8rem}.th{flex-direction:column;background:none;gap:.3rem}.th i{width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;color:#fff}.th.on i{outline:2px solid var(--p);outline-offset:3px}.th small{font-size:.75rem}.th[data-th=terang] i{color:#7c5cff;border:1px solid var(--line)}
+/* kamera */
+#v-cam{background:#000;color:#fff;--line:#ffffff24;--g:#ffffff1a;--mut:#b5b5c4}
+#stage{flex:1;min-height:0;position:relative;background:#000;overflow:hidden}
+#view{width:100%;height:100%;object-fit:contain;display:block}#vid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ctop{position:absolute;left:.8rem;right:.8rem;top:.8rem;display:flex;gap:.6rem;align-items:center;z-index:2}
+.cb{min-width:2.6rem;height:2.6rem;border-radius:2rem;background:#0009;color:#fff;padding:0 .7rem;font-weight:700;backdrop-filter:blur(6px)}.cb.on{background:var(--p)}
+#recL{color:#ff5468;font-weight:700;background:#000a;padding:.3rem .7rem;border-radius:2rem}
+#cd{position:absolute;inset:0;display:grid;place-items:center;font-size:8rem;font-weight:800;color:#fff;text-shadow:0 0 30px #000}
+#msg{position:absolute;left:.8rem;right:.8rem;bottom:.8rem;text-align:center;font-size:.85rem;color:#fff;background:#000b;border-radius:.7rem;padding:.45rem;transition:opacity .4s}
+#stage.flash::after{content:'';position:absolute;inset:0;background:#fff;animation:f .3s forwards}@keyframes f{to{opacity:0}}
+#chips{display:flex;gap:.5rem;padding:.6rem .8rem .2rem;overflow-x:auto}
+.chip{flex:0 0 auto;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--line);font-size:.82rem;padding:.45rem .75rem}.chip .i{color:var(--p2)}
+#bar{display:flex;justify-content:space-around;align-items:center;padding:.5rem 1.2rem .3rem}
+.rb{width:3.6rem;height:3.6rem;border-radius:50%;padding:0;background:#ffffff1c}.rb .i{width:1.5rem;height:1.5rem}
+#shut{width:5rem;height:5rem;border-radius:50%;border:.28rem solid var(--p);background:#fff;padding:0;box-shadow:inset 0 0 0 .22rem #000,0 0 1.6rem var(--glow);transition:.15s}#shut:active{transform:scale(.92)}
+#shut.vid{background:#ff3b4d}#shut.rc{border-radius:1.4rem;transform:scale(.9)}
+.modes{display:flex;gap:.2rem;background:#ffffff14;border-radius:2rem;padding:.25rem;margin:.4rem auto calc(.9rem + env(safe-area-inset-bottom));width:max-content}.modes button{background:none;border-radius:2rem;padding:.45rem 1.3rem;color:#cfcfe0}.modes button.on{background:var(--p);color:#fff;font-weight:700}
+/* galeri */
+.pills{display:flex;gap:.5rem;margin:.2rem 0 .8rem}.pills button{flex:1;border-radius:2rem}.pills button.on{background:var(--grad);color:var(--on);font-weight:700}
+#gl{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}.ph{position:relative;aspect-ratio:1;border-radius:.8rem;overflow:hidden;background:#000;cursor:pointer}.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.lbl{position:absolute;left:.2rem;right:.2rem;bottom:.2rem;font-size:.55rem;display:flex;gap:.2rem;align-items:center;background:#000b;color:#fff;border-radius:.4rem;padding:.15rem .25rem;white-space:nowrap;overflow:hidden}.lbl .i{width:.8rem;height:.8rem}
+.vi{position:absolute;top:.3rem;right:.3rem;background:#000a;color:#fff;border-radius:.5rem;padding:.2rem;display:grid}.empty{padding:1.4rem;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:1rem;width:100%}
+#vbox img,#vbox video{width:100%;max-height:58vh;object-fit:contain;border-radius:1rem;background:#000;display:block}
+/* edit stempel */
+.pv{width:100%;aspect-ratio:4/3;display:block;background:#000;border-radius:0 0 1.4rem 1.4rem}
+.looks{display:flex;gap:.6rem;overflow-x:auto;padding:.2rem 0 .5rem}.looks.all{flex-wrap:wrap}
+.lk{flex:0 0 30%;flex-direction:column;border-radius:.9rem;padding:.8rem .3rem;font-size:.72rem;line-height:1.25;border:2px solid transparent;gap:.25rem}.lk.on{border-color:var(--p);box-shadow:0 0 0 .15rem var(--glow)}.lk small{color:inherit;opacity:.7}
+.orow{display:flex;align-items:center;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--line)}.orow>.i{color:var(--p);width:1.3rem;height:1.3rem}.orow>span{flex:1}
+/* navigasi & sheet */
 #tabs{display:flex;align-items:center;justify-content:space-around;padding:.35rem .4rem calc(.45rem + env(safe-area-inset-bottom));background:var(--pn);border-top:1px solid var(--line)}
-#tabs button{background:none;flex-direction:column;gap:.15rem;font-size:.68rem;color:var(--mut);padding:.3rem .5rem;min-width:3.6rem}#tabs .i{width:1.5rem;height:1.5rem}#tabs button.on{color:var(--p)}
+#tabs button{background:none;flex-direction:column;gap:.15rem;font-size:.66rem;color:var(--mut);padding:.3rem .4rem;min-width:3.6rem}#tabs .i{width:1.45rem;height:1.45rem}#tabs button.on{color:var(--p)}
 #tabs #fab{background:var(--grad);color:var(--on);width:3.7rem;height:3.7rem;border-radius:50%;margin-top:-1.7rem;padding:0;box-shadow:0 .4rem 1.2rem var(--glow),0 0 0 .3rem var(--bg)}#tabs #fab .i{width:1.7rem;height:1.7rem}
 .sheet{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}
-.panel{width:100%;max-width:34rem;max-height:90%;overflow:auto;background:var(--pn);border-radius:1.6rem 1.6rem 0 0;padding:.4rem 1rem calc(1.6rem + env(safe-area-inset-bottom));border-top:2px solid var(--p)}
+.panel{width:100%;max-width:34rem;max-height:90%;overflow:auto;background:var(--pn);color:var(--t);border-radius:1.6rem 1.6rem 0 0;padding:.4rem 1rem calc(1.6rem + env(safe-area-inset-bottom));border-top:2px solid var(--p)}
 .panel h3{display:flex;justify-content:space-between;align-items:center;margin:.7rem 0}.panel h4{margin:1rem 0 .4rem;opacity:.8}
 .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.7rem 0}.row select,.row input:not([type=checkbox]){width:55%}
 input,select,textarea{background:var(--g);color:var(--t);border:1px solid var(--line);border-radius:.7rem;padding:.65rem;font:inherit;width:100%}
-input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--p)}input[type=color]{padding:.1rem;height:2.5rem}input[type=range]{accent-color:var(--p);padding:0}
-.line{display:flex;gap:.5rem;margin:.5rem 0}.line>button{flex:0 0 auto}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:2.7rem;height:1.55rem;padding:0;border-radius:1rem;background:var(--line);position:relative;transition:.2s;flex:none;border:0}
+input[type=checkbox]::after{content:'';position:absolute;top:.17rem;left:.17rem;width:1.2rem;height:1.2rem;border-radius:50%;background:#fff;transition:.2s}
+input[type=checkbox]:checked{background:var(--grad)}input[type=checkbox]:checked::after{transform:translateX(1.15rem)}
+input[type=color]{padding:.1rem;height:2.5rem}input[type=range]{accent-color:var(--p);padding:0}
+.line{display:flex;gap:.5rem;margin:.5rem 0}.line>button{flex:0 0 auto}.line>input{flex:1}
 .seg{display:flex;gap:.5rem}.seg label{flex:1;text-align:center;background:var(--g);border-radius:.7rem;padding:.65rem}.seg input{display:none}.seg label:has(:checked){background:var(--grad);color:var(--on);font-weight:700}
 #map{height:15.5rem;border-radius:1rem;margin:.5rem 0}.pin{width:1.6rem;height:1.6rem;background:var(--p);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;margin:-2.1rem 0 0 -.8rem;box-shadow:0 3px 10px #0008}
 .pl{display:flex;justify-content:space-between;gap:.6rem;align-items:center;background:var(--g);border-radius:.7rem;padding:.55rem .75rem;margin:.4rem 0}.pl span{flex:1}.pl small{display:block}.pl b{padding:0 .4rem;cursor:pointer}
 .leaflet-container{background:#222}
+.pc{display:inline-flex;align-items:center;gap:.3rem;background:var(--card);border:1px solid var(--line);border-radius:2rem;padding:.35rem .5rem .35rem .85rem;margin:0 .4rem .4rem 0}.pc i{display:grid;opacity:.6}
+#edc{width:100%;max-height:42vh;object-fit:contain;background:#000;border-radius:1rem;display:block}.fl{display:flex;gap:.4rem;overflow-x:auto;margin:.5rem 0}.fl button{flex:0 0 auto}.fl .on{background:var(--grad);color:var(--on)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
@@ -101,50 +121,108 @@ input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--p)}input[type
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
 <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10l5-3v10l-5-3z"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v1M14 21h2M19 18v3h2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></symbol>
+<symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3v18M8 7L3 12l5 5zM16 7l5 5-5 5z"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 002 2h14M2 6h14a2 2 0 012 2v14"/></symbol>
+<symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></symbol>
 </defs></svg>
 <div id="app">
 
-<section class="view" id="v-home"><div class="scroll">
-<div class="brand"><img class="logo" src="icon.svg" alt=""><span class="bn">CamStamp</span><span class="by">by Andrian</span></div>
-<h1 id="greet" class="dyn"></h1>
-<p class="mut" style="margin:.2rem 0">Abadikan momen dengan stempel waktu &amp; lokasi</p>
-<button class="hero" data-go="cam"><span class="ht"><b>Ambil Foto</b><small>Kamera dengan stempel waktu &amp; lokasi</small></span><span class="orb"><ico n="camera"></ico></span></button>
-<div class="two"><button class="card sm imp"><ico n="image"></ico><span>Stamp foto galeri</span></button><button class="card sm" data-o="loc"><ico n="pin"></ico><span>Pilih di peta</span></button></div>
-<div class="two">
-<button class="card live" data-o="loc"><canvas id="miniMap"></canvas><div class="in"><div class="lb"><ico n="pin"></ico><span>Lokasi</span><em id="hMode" class="dyn"></em></div><b id="hLoc" class="dyn"></b><small id="hCoord" class="dyn"></small></div></button>
-<button class="card live" data-o="time"><div class="in"><div class="lb"><ico n="clock"></ico><span>Waktu</span><em id="hTm" class="dyn"></em></div><b id="hTime" class="dyn big"></b><small id="hDate" class="dyn"></small></div></button>
+<section class="view" id="v-home"><div class="scroll nopad">
+<div class="top"><div class="trow"><img class="logo3" src="logo.svg" alt=""><div class="ttl"><b>Cam Stamp</b><span class="by">by Andrian</span></div><button class="ib gear" data-go="set" aria-label="Setelan"><ico n="gear"></ico></button></div>
+<h2 id="greet" class="dyn"></h2><p class="tag">Foto dengan Timestamp lebih mudah &amp; profesional</p></div>
+<div class="pad">
+<button class="hero" data-go="cam"><svg class="spark" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><img class="hcam" src="logo.svg" alt=""><span>Ambil Foto</span><ico n="chev"></ico></button>
+<button class="outl imp"><ico n="image"></ico><span>Pilih dari Galeri</span></button>
+<div class="tiles3">
+<button data-o="time"><span class="ic c1"><ico n="clock"></ico></span><b>Pengaturan Waktu &amp; Tanggal</b><small id="tTime" class="dyn"></small></button>
+<button data-o="loc"><span class="ic c2"><ico n="pin"></ico></span><b>Lokasi (GPS)</b><small id="tLoc" class="dyn"></small></button>
+<button data-go="edit"><span class="ic c3"><ico n="palette"></ico></span><b>Stempel Logo/Custom</b><small id="tStyle" class="dyn"></small></button>
 </div>
-<div class="tiles">
-<button data-o="loc"><span class="ic"><ico n="pin"></ico></span><small>Lokasi</small></button>
-<button data-o="time"><span class="ic"><ico n="clock"></ico></span><small>Waktu</small></button>
-<button data-o="sty"><span class="ic"><ico n="palette"></ico></span><small>Gaya</small></button>
-<button data-o="opt"><span class="ic"><ico n="sliders"></ico></span><small>Opsi</small></button>
+<div class="sec"><h3>Fitur Utama</h3></div>
+<div class="feat">
+<button style="--fc:#3b82f6" data-cm="photo"><ico n="camera"></ico><span>Ambil Foto + Stamp</span></button>
+<button style="--fc:#22c55e" class="imp"><ico n="image"></ico><span>Pilih &amp; Edit Foto</span></button>
+<button style="--fc:#f97316" data-cm="video"><ico n="video"></ico><span>Video + Stamp</span></button>
+<button style="--fc:#ec4899" id="fQR"><ico n="qr"></ico><span>Buat QR &amp; Stamp</span></button>
 </div>
-<div class="stats"><div><b id="nPhotos" class="dyn">0</b><small>Foto</small></div><div><b id="nIdx" class="dyn">1</b><small>Berikutnya</small></div><div><b id="nPlaces" class="dyn">0</b><small>Tempat</small></div></div>
-<div class="sec"><h3>Foto terbaru</h3><button class="lnk" data-go="gal">Lihat semua</button></div>
-<div id="rc" class="rc dyn"></div>
-</div></section>
+<div class="sec"><h3>Foto Terbaru</h3><button class="lnk" data-go="gal"><span>Lihat Semua</span><ico n="chev"></ico></button></div>
+<button class="recent" data-go="gal"><div class="rth dyn" id="rTh"></div><div class="rinfo"><div class="rl"><ico n="calendar"></ico><span id="rDate" class="dyn"></span></div><div class="rl"><ico n="pin"></ico><small id="rLoc" class="dyn"></small></div><span id="rGps" class="gps dyn"></span></div></button>
+<div class="sec"><h3>Pengaturan Cepat</h3></div>
+<div class="grp" style="margin:0"><div class="srow"><ico n="calendar"></ico><span>Format Tanggal</span><select data-k="fmt" data-n class="dyn sel"></select></div>
+<label class="srow"><ico n="pin"></ico><span>Lokasi (GPS)</span><input type="checkbox" data-k="showAddr"></label></div>
+</div></div></section>
 
 <section class="view" id="v-cam" hidden>
-<header><button class="ib" data-go="home"><ico n="back"></ico></button><b>Kamera</b><span class="sp"></span><button class="ib imp"><ico n="image"></ico></button></header>
-<main id="stage"><canvas id="view"></canvas><video id="vid" playsinline muted autoplay></video><div id="cd" class="dyn" hidden></div><div id="msg" class="dyn" style="opacity:0"></div></main>
+<main id="stage"><canvas id="view"></canvas><video id="vid" playsinline muted autoplay></video>
+<div class="ctop"><button class="cb" data-go="home" aria-label="Kembali"><ico n="back"></ico></button><span class="sp"></span><span id="recL" class="dyn" hidden></span><button class="cb" id="cFlash" aria-label="Flash"><ico n="flash"></ico></button><button class="cb dyn" id="cZoom">1x</button></div>
+<div id="cd" class="dyn" hidden></div><div id="msg" class="dyn" style="opacity:0"></div></main>
 <nav id="chips"><button class="chip dyn" id="cLoc" data-o="loc"></button><button class="chip dyn" id="cTime" data-o="time"></button><button class="chip" data-o="sty"><ico n="palette"></ico><span>Gaya</span></button><button class="chip" data-o="opt"><ico n="sliders"></ico><span>Opsi</span></button></nav>
-<footer id="bar"><button class="rb" id="bFlip"><ico n="flip"></ico></button><button id="shut" aria-label="Shutter"></button><button class="rb" data-go="gal"><ico n="image"></ico></button></footer>
+<footer id="bar"><button class="rb" data-go="gal" aria-label="Galeri"><ico n="image"></ico></button><button id="shut" aria-label="Shutter"></button><button class="rb" id="bFlip" aria-label="Flip"><ico n="flip"></ico></button></footer>
+<div class="modes"><button data-m="photo">Foto</button><button data-m="video">Video</button><button data-m="burst">Burst</button></div>
 </section>
 
-<section class="view" id="v-gal" hidden><header><b>Galeri</b></header><div class="scroll"><div id="gl" class="dyn"></div></div></section>
+<section class="view" id="v-gal" hidden><header class="bh"><ico n="image"></ico><b>Galeri</b><span class="sp"></span><button class="ib" id="bSearch"><ico n="search"></ico></button><button class="ib" id="bFilter"><ico n="filter"></ico></button></header>
+<div class="scroll"><div class="line" id="gsr" hidden><input id="gsi" placeholder="Cari tanggal / lokasi…"></div>
+<div class="pills"><button data-gt="all" class="on">Semua</button><button data-gt="photo">Foto</button><button data-gt="video">Video</button></div>
+<div id="gl" class="dyn"></div></div></section>
 
-<section class="view" id="v-set" hidden><header><b>Pengaturan</b></header><div class="scroll">
+<section class="view" id="v-edit" hidden><header class="bh"><button class="ib" data-go="home"><ico n="back"></ico></button><b>Edit Stempel</b><span class="sp"></span><button class="ib okb" id="bSaveE"><ico n="check"></ico></button></header>
+<div class="scroll nopad"><canvas id="pvE" class="pv"></canvas><div class="pad">
+<div class="sec"><h3>Preset Saya</h3><button class="lnk" id="bPSave"><ico n="plus"></ico><span>Simpan preset</span></button></div>
+<div id="presets" class="dyn"></div>
+<div class="line"><button id="bPBk"><ico n="download"></ico><span>Backup preset</span></button><button id="bPRs"><ico n="upload"></ico><span>Restore preset</span></button></div>
+<div class="sec"><h3>Pilih Style</h3><button class="lnk" id="bAllLooks"><span>Lihat Semua</span><ico n="chev"></ico></button></div>
+<div id="looks" class="looks dyn"></div>
+<div class="sec"><h3>Opsi Tambahan</h3></div>
+<label class="orow"><ico n="calendar"></ico><span>Tanggal &amp; Waktu</span><input type="checkbox" data-k="showTime"></label>
+<label class="orow"><ico n="pin"></ico><span>Lokasi (GPS)</span><input type="checkbox" data-k="showAddr"></label>
+<label class="orow"><ico n="globe"></ico><span>Mini peta</span><input type="checkbox" data-k="showMap"></label>
+<label class="orow"><ico n="qr"></ico><span>Kode QR</span><input type="checkbox" data-k="showQR"></label>
+<input data-k="qrText" placeholder="Isi QR (kosong = tautan peta lokasi)" style="margin:.5rem 0">
+<label class="orow"><ico n="barcode"></ico><span>Barcode</span><input type="checkbox" data-k="showBC"></label>
+<input data-k="bcText" placeholder="Isi barcode (kosong = nomor urut)" style="margin:.5rem 0">
+<div class="sec"><h3>Template Stempel</h3></div>
+<label class="row"><span>Template</span><select data-k="tpl" class="dyn"></select></label><div id="tplF" class="dyn"></div>
+<div class="sec"><h3>Watermark</h3></div>
+<input data-k="wm" placeholder="Teks watermark (mis. nama perusahaan)">
+<label class="row"><span>Mode watermark</span><select data-k="wmMode"><option value="none">Tanpa</option><option value="center">Tengah (besar)</option><option value="tile">Ulang (pola)</option></select></label>
+<label class="row"><span>Transparansi</span><input type="range" min="5" max="70" data-k="wmOp" data-n></label>
+<div class="sec"><h3>Logo / Teks Custom</h3></div>
+<label class="orow"><ico n="image"></ico><span>Logo / Teks Custom</span><input type="checkbox" data-k="showCustom"></label>
+<textarea data-k="note" rows="2" placeholder="Teks custom: catatan / proyek / nama petugas" style="margin:.5rem 0"></textarea>
+<div class="line"><button class="logob"><ico n="image"></ico><span>Pilih logo</span></button><button id="bLogoX"><ico n="trash"></ico><span>Hapus logo</span></button></div>
+<div class="line"><button data-o="loc"><ico n="pin"></ico><span>Atur lokasi</span></button><button data-o="time"><ico n="clock"></ico><span>Atur waktu</span></button><button data-o="sty"><ico n="sliders"></ico><span>Lanjutan</span></button></div>
+<button class="pri full" id="bSave2" style="height:3.2rem;border-radius:2rem"><ico n="check"></ico><span>Simpan</span></button>
+</div></div></section>
+
+<section class="view" id="v-set" hidden><header class="bh"><button class="ib" data-go="home"><ico n="back"></ico></button><b>Pengaturan</b></header><div class="scroll">
+<div class="grp"><h4>Umum</h4>
+<div class="srow"><ico n="calendar"></ico><span>Format Tanggal</span><select data-k="fmt" data-n class="dyn sel"></select></div>
+<label class="srow"><ico n="pin"></ico><span>Tampilkan Lokasi (GPS)</span><input type="checkbox" data-k="showAddr"></label>
+<div class="srow"><ico n="image"></ico><span>Stempel Logo</span><button class="mini logob">Pilih Logo</button></div>
+<div class="srow"><ico n="camera"></ico><span>Kualitas Gambar</span><select data-k="q" data-n class="sel"><option value="92">Tinggi</option><option value="80">Sedang</option><option value="65">Rendah</option></select></div></div>
 <div class="grp"><h4>Tampilan</h4>
-<label class="row"><span>Bahasa</span><select data-k="ui"><option value="id">Indonesia</option><option value="en">English</option></select></label>
-<label class="row"><span>Font aplikasi</span><select data-k="uf" class="dyn"></select></label>
-<h4>Tema</h4><div id="themes" class="themes dyn"></div></div>
-<div class="grp"><h4>Pengaturan stempel</h4>
-<button class="lrow" data-o="sty"><ico n="palette"></ico><span>Gaya stempel</span><ico n="chev"></ico></button>
+<div class="srow"><ico n="globe"></ico><span>Bahasa</span><select data-k="ui" class="sel"><option value="id">Indonesia</option><option value="en">English</option></select></div>
+<div class="srow"><ico n="type"></ico><span>Font aplikasi</span><select data-k="uf" class="dyn sel"></select></div>
+<h4>Tema Aplikasi</h4><div id="themes" class="themes dyn"></div></div>
+<div class="grp">
+<button class="lrow" data-go="edit"><ico n="palette"></ico><span>Edit Stempel</span><ico n="chev"></ico></button>
+<button class="lrow" data-o="sty"><ico n="type"></ico><span>Gaya &amp; posisi stempel</span><ico n="chev"></ico></button>
 <button class="lrow" data-o="opt"><ico n="sliders"></ico><span>Opsi kamera</span><ico n="chev"></ico></button>
 <button class="lrow" data-o="loc"><ico n="pin"></ico><span>Lokasi</span><ico n="chev"></ico></button>
 <button class="lrow" data-o="time"><ico n="clock"></ico><span>Waktu</span><ico n="chev"></ico></button></div>
-<div class="grp"><h4>Tentang</h4><div class="brand" style="margin:.5rem 0"><img class="logo" src="icon.svg" alt=""><span class="bn">CamStamp</span><span class="by">by Andrian</span></div><small>Kamera stempel waktu &amp; lokasi</small> <small>· v2.0</small><div style="height:.7rem"></div></div>
+<div class="grp"><div class="srow"><ico n="star"></ico><span><b>Tentang Aplikasi</b><br><small>Cam Stamp v2.1 · by Andrian</small></span></div></div>
 </div></section>
 
 <nav id="tabs">
@@ -152,10 +230,10 @@ input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--p)}input[type
 <button data-go="gal"><ico n="image"></ico><span>Galeri</span></button>
 <button id="fab" data-go="cam" aria-label="Kamera"><ico n="camera"></ico></button>
 <button data-o="loc"><ico n="pin"></ico><span>Lokasi</span></button>
-<button data-go="set"><ico n="gear"></ico><span>Pengaturan</span></button>
+<button data-go="set"><ico n="gear"></ico><span>Setelan</span></button>
 </nav>
 </div>
-<input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="fjson" accept=".json" hidden>
+<input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="fjson" accept=".json" hidden><input type="file" id="flogo" accept="image/*" hidden><input type="file" id="fpre" accept=".json" hidden>
 
 <div class="sheet" id="sheet" hidden>
 <div class="panel" id="p-loc" hidden><h3><span>Lokasi</span><button class="x ib"><ico n="x"></ico></button></h3>
@@ -173,35 +251,52 @@ input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--p)}input[type
 <div class="line"><input type="datetime-local" step="1" id="tin"></div>
 <label class="row"><span>Waktu terus berjalan</span><input type="checkbox" data-k="trun"></label>
 <div class="line"><button data-add="-86400000">−1 hari</button><button data-add="-3600000">−1 jam</button><button data-add="3600000">+1 jam</button><button data-add="86400000">+1 hari</button></div>
-<label class="row"><span>Format</span><select id="fmt" data-k="fmt" data-n class="dyn"></select></label>
+<label class="row"><span>Format</span><select data-k="fmt" data-n class="dyn"></select></label>
 <label class="row"><span>Bahasa tanggal</span><select data-k="lang"><option value="en">English</option><option value="id">Indonesia</option></select></label>
 <label class="row"><span>Tampilkan waktu</span><input type="checkbox" data-k="showTime"></label></div>
 
-<div class="panel" id="p-sty" hidden><h3><span>Gaya stempel</span><button class="x ib"><ico n="x"></ico></button></h3>
+<div class="panel" id="p-sty" hidden><h3><span>Gaya &amp; posisi stempel</span><button class="x ib"><ico n="x"></ico></button></h3>
+<label class="row"><span>Style</span><select data-k="look" class="dyn"></select></label>
 <label class="row"><span>Font stempel</span><select data-k="sf" class="dyn"></select></label>
 <label class="row"><span>Warna teks</span><input type="color" data-k="color"></label>
 <label class="row"><span>Ukuran teks</span><select data-k="size" data-n><option value="0">Tiny</option><option value="1">Small</option><option value="2">Medium</option><option value="3">Big</option><option value="4">Huge</option><option value="5">Huger</option></select></label>
 <label class="row"><span>Posisi</span><select data-k="pos"><option value="br">Kanan bawah</option><option value="bc">Tengah bawah</option><option value="bl">Kiri bawah</option><option value="tr">Kanan atas</option><option value="tc">Tengah atas</option><option value="tl">Kiri atas</option><option value="c">Tengah</option></select></label>
 <label class="row"><span>Latar teks</span><input type="range" min="0" max="80" data-k="bgOp" data-n></label>
+<label class="row"><span>Ikon pada stempel</span><input type="checkbox" data-k="icons"></label>
 <label class="row"><span>Mini peta</span><input type="checkbox" data-k="showMap"></label>
 <label class="row"><span>Gaya peta</span><select data-k="mapStyle"><option value="dark">Gelap</option><option value="light">Terang</option></select></label>
 <label class="row"><span>Zoom peta</span><input type="range" min="13" max="19" data-k="mapZoom" data-n></label>
-<label class="row"><span>Koordinat</span><select data-k="coord" data-n><option value="0">Desimal</option><option value="1">Derajat-menit-detik</option><option value="2">Pendek</option><option value="3">Sembunyikan</option></select></label>
-<label class="row"><span>Tampilkan alamat</span><input type="checkbox" data-k="showAddr"></label>
+<label class="row"><span>Koordinat</span><select data-k="coord" data-n><option value="0">DD (desimal)</option><option value="1">DMS (derajat-menit-detik)</option><option value="4">DDM (derajat-menit desimal)</option><option value="2">Pendek</option><option value="3">Sembunyikan</option></select></label>
 <label class="row"><span>Nomor urut foto</span><input type="checkbox" data-k="showIdx"></label>
-<textarea data-k="note" rows="3" placeholder="Catatan/proyek/nama petugas (multi-baris)"></textarea>
 <label class="row"><span>Garis bantu</span><input type="checkbox" data-k="grid"></label>
 <label class="row"><span>Cermin kamera depan</span><input type="checkbox" data-k="mirror"></label></div>
 
 <div class="panel" id="p-opt" hidden><h3><span>Opsi kamera</span><button class="x ib"><ico n="x"></ico></button></h3>
 <label class="row"><span>Resolusi</span><select data-k="res"><option value="4032x3024">Maks 4:3 (12MP)</option><option value="1920x1440">4:3 (2.8MP)</option><option value="3840x2160">16:9 4K</option><option value="1920x1080">16:9 FHD</option><option value="1280x720">16:9 HD</option></select></label>
 <label class="row"><span>Kualitas JPEG</span><input type="range" min="60" max="100" data-k="q" data-n></label>
+<label class="row"><span>Format simpan</span><select data-k="out"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WEBP</option></select></label>
+<label class="row"><span>Simpan foto asli (untuk edit & stempel ulang)</span><input type="checkbox" data-k="keepOrig"></label>
 <label class="row"><span>Timer</span><select data-k="timer" data-n><option value="0">Mati</option><option value="3">3 detik</option><option value="5">5 detik</option><option value="10">10 detik</option></select></label>
+<label class="row"><span>Jumlah foto burst</span><select data-k="burst" data-n><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></label>
 <label class="row"><span>Unduh otomatis tiap jepret</span><input type="checkbox" data-k="autoDl"></label>
 <label class="row"><span>Awalan nama file</span><input data-k="prefix"></label>
 <div class="line"><button id="rIdx">Reset nomor urut</button><button id="bExp">Ekspor pengaturan</button><button id="bJson">Impor</button></div>
 <button class="full" id="bReset">Reset semua pengaturan</button>
 <small>Semua perubahan peta, waktu, dan gaya tersimpan otomatis di perangkat.</small></div>
+
+<div class="panel" id="p-view" hidden><h3><span id="vt" class="dyn"></span><button class="x ib"><ico n="x"></ico></button></h3><div id="vbox" class="dyn"></div><small id="vm" class="dyn"></small>
+<div id="vPhoto" class="line"><button id="vEd"><ico n="edit"></ico><span>Edit</span></button><span class="sp"></span><small>Ekspor</small><button data-ex="jpeg">JPG</button><button data-ex="png">PNG</button><button data-ex="webp">WEBP</button></div>
+<div class="line"><button class="pri" id="vDl"><ico n="download"></ico><span>Unduh</span></button><button id="vSh"><ico n="share"></ico><span>Bagikan</span></button><button id="vDel"><ico n="trash"></ico><span>Hapus</span></button></div></div>
+<div class="panel" id="p-ed" hidden><h3><span>Edit Foto</span><button class="x ib"><ico n="x"></ico></button></h3>
+<canvas id="edc"></canvas>
+<div class="line fl"><button data-ed="rot"><ico n="rotate"></ico><span>Putar</span></button><button data-ed="flip"><ico n="mirror"></ico><span>Balik</span></button><button data-ed="crop"><ico n="crop"></ico><span id="cropL" class="dyn">Asli</span></button><button data-ed="reset"><span>Reset</span></button></div>
+<div class="fl"><button data-fl="none" class="on">Asli</button><button data-fl="bw">Hitam Putih</button><button data-fl="sepia">Sepia</button><button data-fl="vivid">Cerah</button><button data-fl="cool">Dingin</button><button data-fl="warm">Hangat</button></div>
+<label class="row"><span>Kecerahan</span><input type="range" id="edB" min="-50" max="50" value="0"></label>
+<label class="row"><span>Kontras</span><input type="range" id="edC" min="-50" max="50" value="0"></label>
+<label class="row"><span>Saturasi</span><input type="range" id="edSat" min="-100" max="100" value="0"></label>
+<label class="row" id="edSr" hidden><span>Terapkan stempel ulang</span><input type="checkbox" id="edS" checked></label>
+<div class="line"><button class="pri" id="edSave"><ico n="check"></ico><span>Simpan sebagai baru</span></button><button id="edRep"><span>Timpa</span></button></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="app.js"></script></body></html>
