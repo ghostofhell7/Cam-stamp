@@ -1,37 +1,27 @@
-name: Android CI
+name: Build APK
 on:
-  push: { branches: [main] }
+  push:
+    branches: [main]
   workflow_dispatch:
-permissions:
-  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ekstrak zip
-        run: |
-          found=0
-          for z in camstamp*.zip; do
-            [ -f "$z" ] || continue
-            unzip -o "$z" -x '.github/*'
-            rm "$z"
-            found=1
-          done
-          if [ $found = 1 ]; then
-            git config user.name github-actions
-            git config user.email github-actions@github.com
-            git add -A
-            git diff --cached --quiet || { git commit -m "Ekstrak zip"; git push; }
-          fi
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.13' }
-      - if: hashFiles('app/build.gradle.kts') != ''
-        run: gradle lintDebug assembleDebug
-      - if: hashFiles('app/build.gradle.kts') != ''
-        uses: actions/upload-artifact@v4
         with:
-          name: camstamp-debug
-          path: app/build/outputs/apk/debug/*.apk
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Salin file web ke assets
+        run: |
+          mkdir -p apk/src/main/assets/www
+          cp index.html app.js sw.js manifest.webmanifest logo.svg icon.svg icon-192.png icon-512.png apk/src/main/assets/www/
+      - name: Build APK
+        run: gradle :apk:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CamStamp-APK
+          path: apk/build/outputs/apk/debug/*.apk
